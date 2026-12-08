@@ -38,3 +38,8 @@
 .stage[data-volume="on"] .ghost{display:block}
 
 .presets button{flex:1 1 auto}
+
+/* Bowling ball and water balloon: drawn frame by frame from the motion shared with the 3D view
+   (js/core/bounce.js, played by js/pages/01-squash.js), so the CSS bounce is off for them. The
+   rubber ball is Paul's CSS animation above, unchanged. */
+.stage[data-look="bowling"] :is(.ball,.shadow,.ghost),.stage[data-look="water"] :is(.ball,.shadow,.ghost){animation:none}

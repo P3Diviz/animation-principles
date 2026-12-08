@@ -15,12 +15,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { studio } from '../three/studio.js';
 import { std } from '../three/stage.js';
 import { clock3d, clockSeconds } from '../three/view.js';
-import { evaluate } from '../core/bezier.js';
+import { MOTION, bounce } from '../core/bounce.js';
 
 const R = .3;                  // ball radius (0.6 m across)
-const RISE = 2 * R * 248 / 160; // how high its lowest point rises: the 2D ball rises 248 px and is 160 px across
-const EASE = [.25, .1, .25, 1];
-const ease = t => evaluate(EASE, Math.min(1, Math.max(0, t)));   // CSS "ease", as in the 2D keyframes
 
 // The surface for each preset (the same three looks as the balls on 09 Timing)
 const LOOKS = {
@@ -29,43 +26,13 @@ const LOOKS = {
   water:   std('#D9D9F2', .25)
 };
 
-// How each material moves. frames: one whole bounce. rise: how high, against the rubber ball.
-// contact: frames on the floor either side of the flattest moment, at 100% (it shortens with the
-// amount, so a ball with no squash just touches). wobble: how far the water balloon keeps
-// changing shape in the air.
-export const MOTION = {
-  rubber:  { frames: 25, rise: 1,   curve: 'ease',    contact: 1.5, wobble: 0 },
-  bowling: { frames: 18, rise: .45, curve: 'gravity', contact: 1,   wobble: 0 },
-  water:   { frames: 34, rise: .7,  curve: 'gravity', contact: 4,   wobble: .08 }
-};
-const STRETCH = .15;                 // the most it stretches at speed, at 100% (the 2D ball's 1.15)
-
-// Height in the air, q = 0 leaving the floor .. 1 at the top, and speed there (1 = fastest)
-const CURVES = {
-  ease:    { h: q => ease(q), v: q => (ease(q + .01) - ease(q - .01)) / .02 / 2.29 },   // 2.29: ease's steepest slope (measured)
-  gravity: { h: q => 1 - (1 - q) * (1 - q), v: q => 1 - q }   // fast off the floor, hangs at the top
-};
-
-// The ball at progress p (0 = the flattest moment on the floor .. 1 = the top; the loop runs
-// up then down) and amount (0 .. 1.5), for one material: its scale and the height of its centre.
+export { MOTION };
+// The ball at progress p (0 = the flattest moment on the floor .. 1 = the top) and amount
+// (0 .. 1.5), for one material: its scale (volume kept: sx x sy x sz = 1) and the height of its
+// centre. The motion itself is shared with the 2D view (js/core/bounce.js).
 export function ballPose(p, amount, look = 'rubber') {
-  const m = MOTION[look] || MOTION.rubber;
-  const c = m.contact * Math.min(1, amount) / (m.frames / 2);   // contact, as a share of the half bounce
-  let sy, bottom;
-  if (p < c) {
-    // On the floor: flattest at p = 0, back to round as it leaves at p = c
-    sy = 1 - .5 * amount * Math.cos(Math.PI / 2 * p / c);
-    bottom = 0;
-  } else {
-    // In the air: stretched by its speed (building up just after it leaves), plus the water wobble
-    const q = (p - c) / (1 - c), curve = CURVES[m.curve];
-    const v = Math.max(0, Math.min(1, curve.v(Math.min(q, .99))));
-    sy = 1 + STRETCH * amount * v * THREE.MathUtils.smoothstep(q, 0, .15);
-    // 1¾ wobbles on the way up, so at the top it is still wider than it is tall
-    sy *= 1 + m.wobble * amount * Math.exp(-q * .5) * Math.sin(q * Math.PI * 3.5);
-    bottom = RISE * m.rise * curve.h(q);
-  }
-  return { sy, sxz: 1 / Math.sqrt(sy), y: bottom + R * sy };
+  const { sy, bottom } = bounce(p, amount, look);
+  return { sy, sxz: 1 / Math.sqrt(sy), y: bottom * 2 * R + R * sy };
 }
 
 // The volume check: a dashed circle the size of the ball at rest, always facing the camera.
