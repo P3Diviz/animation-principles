@@ -1,8 +1,8 @@
 # Principles of Animation: Build Handover
 
-For Claude Code, working in Paul's VS Code workspace and GitHub repo. Read this whole file before writing any code. Last updated 12 November 2026.
+For Claude Code, working in Paul's VS Code workspace and GitHub repo. Read this whole file before writing any code. Last updated 8 December 2026.
 
-> **Status (19 November 2026): Tiers 1 and 2 are complete: every principle page has 2D and 3D. The procedural 3D for 01, 06 and 11 was built on 19 November and is waiting for Paul's check by eye (section 17.6). Next job: Tier 3 (Spot it, then Playground).** Section 17 records what was built, every decision Paul made (these override the earlier sections where they differ), how the pages work, and the lessons from testing. Read it before starting.
+> **Status (8 December 2026): Tiers 1 and 2 are complete: every principle page has 2D and 3D, and Paul has reviewed and tuned the 3D views (section 17.6 records every change he asked for). Next job: Tier 3 (Spot it, then Playground). Commit and push after every change (section 17.5).** Section 17 records what was built, every decision Paul made (these override the earlier sections where they differ), how the pages work, and the lessons from testing. Read it before starting.
 
 ## 0. Start here
 
@@ -505,12 +505,11 @@ If time runs out, a principle page without its 3D version hides the 2D/3D switch
 - **Line of action** pill: a dotted violet line over any pose, still or moving, through his bones: the supporting foot (the one nearer under the hips), hips, Spine2, top of the head. Redrawn every frame while moving.
 Compare, Shape language, Head size and Eye size are 2D only (Paul: in 3D Compare compared poses, not body types; the bots have no faces). Drag or arrow keys to walk all the way round him. The Blender files were removed; they are in git history (commit 2d68d9c).
 
-**Tier 2 is complete.** Next: Tier 3 (section 14). 07's thrown ball and 09's drop are already done inside their bot pages. Build in this order, one commit per page, and follow the same pattern as the bot pages (section 17.4a): page script calls `bindView(() => import('./NN-…-3d.js'), { onSwitch })`, the 3D module exports `create({ stageEl, canvas, status })` and returns `{ show, hide, clock, frames, keys }`, the timeline follows `view3d.clock`, `only-2d` / `only-3d` for controls, `studio()` for stage + lights.
-1. **01 Squash and stretch** (section 8): clay sphere bouncing on the floor, volume kept (`sy` stretch, `sx = sz = 1/√sy`); the 2D page's Off/On, Amount, material presets and Volume check drive it; timeline.
-2. **06 Slow in and slow out**: clay block (or simple car shape) pulling away and stopping on the same Graph Editor curve as 2D (`js/core/bezier.js`), spacing marks as small floor markers, one per frame; timeline.
-3. **11 Appeal**: a character built from Three.js primitives (no bots): shape language circle / square / triangle, head and eye size, stiff vs strong pose, matching the 2D controls.
-
-Then Tier 3 (section 14): Spot it, then Playground. When a page is built, give its header links an `href` on all 14 pages (section 17.2, item 2).
+**Tier 2 is complete. Next job: Tier 3 (section 14, section 9): Spot it, then Playground.**
+- **Spot it** (`spot-it.html`, `css/pages/spot-it.css`, `js/pages/spot-it.js`): a quiz built from the site's own demos, ten rounds, one principle removed or broken in each, four choices, a score at the end, and a Reveal button for whole-class play in present mode. Round content lives in the HTML (`<template>` elements or `data-*`), not in JS. One screen, no scroll, same header, glass and shell as the other pages.
+- **Playground** (`playground.html`): one ball with every principle's controls together (squash amount, anticipation, timing frames, a mini Graph Editor, arc height, a follow-through tail, exaggeration). Section 9 also lists a **Copy CSS** button; Paul later ruled the site shows no code to learners (17.2 item 5), so ask him before adding it.
+- When each page is built, give its header links an `href` again on all 14 pages and on the home "Spot it" button (17.2 item 2).
+- Reuse, don't copy: `js/core/bounce.js` (01's ball motion per material), `js/core/drop.js` (09's drop), `js/core/bezier.js` (06's curve) and `js/core/timeline.js` are shared and already tested.
 
 **Settled by Paul (13 November 2026): leave these as they are, don't raise them again:**
 - 03 Staging: the 3D lights keep the reference layout (key front right), the mirror of the 2D plot.
@@ -522,10 +521,13 @@ Then Tier 3 (section 14): Spot it, then Playground. When a page is built, give i
 - Measure, don't eyeball: palm directions, torso lean, cloth penetration and timing were all settled with numbers read from the page. Prove a test can fail before trusting a pass (the first cloth ray test reported zero with collision switched off; skinned meshes need `computeBoundingSphere()` before raycasting).
 - Headless check script: within one step it runs `eval` before `click` / `scrub`, so read results one step late; serve with `Cache-Control: no-store`; one-item arrays need `,@(...)` in PowerShell.
 - Removing a line with Edit has twice merged the next line into a comment (`…// TEMP DEBUG  });`). After every edit to a page script, run `Get-Content file -Raw | node --input-type=module --check`.
+- **Paul sees stale pages after a push.** GitHub Pages serves every file with `Cache-Control: max-age=600`, and a normal reload in Chrome refetches the HTML but reuses cached scripts. Three times he reported a change "not working" when the live site was right. After every push, tell him to press **Ctrl+Shift+R**; if he still sees the old version, check the live file (fetch it with a cache-busting query) and load the live page in a fresh headless Chrome profile before touching the code. Don't advise leaving DevTools "Disable cache" on: every page then refetches several MB of bot files and feels slow.
+- **Measuring bots:** expose what a test needs from the 3D module (for example `pose(t)` and a `rig` getter, as 10 does; `Object.assign` copies a getter's value, so use `Object.defineProperty`). Build a test instance off-screen in the page (`create({ stageEl, canvas, status })` on hidden elements) and drive the real sliders with `input` events. Compare against a baseline with the fix switched off before trusting a fix (10's hand fix looked clean until the baseline showed it popping).
+- **Contact sheets** are the quickest way to choose a held moment or compare settings: screenshot several clip times or slider values and join them into one image (System.Drawing from a `.ps1` file; inline PowerShell from bash mangles `$`). The scratchpad is cleared between sessions, so the check scripts have to be rewritten each time.
 
 ### 17.5 Working notes
 
-- **git** isn't on PATH on Paul's PC. Use GitHub Desktop's copy: `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe` (the version folder changes when Desktop updates; it was `app-3.6.6` on 13 November 2026, so find it with `Get-ChildItem "$env:LOCALAPPDATA\GitHubDesktop\app-*"`). Commits work from Claude Code; **pushing doesn't** (the GitHub login lives in GitHub Desktop), so commit per page and ask Paul to press **Push origin** in GitHub Desktop.
+- **git** isn't on PATH on Paul's PC. Use GitHub Desktop's copy: `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe` (the version folder changes when Desktop updates; it was `app-3.6.6` on 13 November 2026, so find it with `Get-ChildItem "$env:LOCALAPPDATA\GitHubDesktop\app-*"`). **Commit and push after every change (Paul, 8 December 2026).** Pushing from Claude Code now works: GitHub Desktop's git uses Git Credential Manager (`credential.helper=manager`), which already holds Paul's login (checked with `git push --dry-run`). Run pushes with `GIT_TERMINAL_PROMPT=0` so a missing login fails instead of hanging; if a push fails, say so and ask Paul to press **Push origin** in GitHub Desktop. End commit messages with the `Co-Authored-By` line the session gives.
 - **Checking pages**: Node 24 and Chrome are installed. Headless Chrome via the DevTools protocol works for screenshots and for measuring scroll and clipped panels; Firefox is also installed. These checks were scratch scripts, not part of the repo.
 - **Browsers**: Paul develops in Firefox (for its inspector) and presents in **Chrome**. Judge the look in Chrome.
 - **Performance to confirm on a college PC**: the Draig plush filter (`dg-plush`) re-renders while he animates. If a page stutters, remove `filter="url(#dg-plush)"` from that page's copy (Draig guide, Performance).

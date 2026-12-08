@@ -4,7 +4,7 @@ Read `docs/Animation_Handover.md` in full before any work. It holds every decisi
 **Tiers 1 and 2 (3D) are complete; Tier 3 (Spot it, Playground) is next. Read section 17, then start at 17.6** (the next job, decisions Paul has settled, and testing lessons). Paul's decisions in section 17 override earlier sections.
 
 - Match the approved pages in `docs/reference/`. Don't redesign them.
-- Follow the build order in section 14 and commit after each page. Paul pushes from GitHub Desktop (section 17.5).
+- Follow the build order in section 14. **Commit and push after every change** (Paul's standing instruction; how in section 17.5). After a push, tell Paul to press Ctrl+Shift+R: GitHub Pages caches scripts for 10 minutes.
 - Don't stop to ask about anything section 15 already gives a default for.
 - Never change Paul's ball values or its `transform-origin` (section 16). The small stretch at speed was added at his request.
 - Plain HTML, CSS and ES modules. No build tools, no `innerHTML`, relative paths only.
