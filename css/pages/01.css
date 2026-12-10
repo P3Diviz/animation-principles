@@ -23,8 +23,11 @@
   40%{height:20cqw;border-radius:50%;transform:scaleX(1)}
   100%{top:0%}}
 .shadow{width:20cqw;height:3.75cqw;border-radius:50%;position:absolute;top:80.208cqh;left:40%;z-index:-1;transform-origin:bottom center;
-  background:rgba(153,153,255,.38);filter:blur(.75cqw);animation:shadow var(--dur,.5s) alternate infinite ease}
-@keyframes shadow{0%{transform:scaleX(1.7)}40%{transform:scaleX(1);opacity:.8}100%{transform:scaleX(.2);opacity:.2}}
+  background:rgba(153,153,255,.38);filter:blur(.75cqw);animation:shadow var(--dur,.5s) alternate infinite linear}
+/* Shadow: Paul's values (1.7 at contact, 1 and .8 at 40%, .2 at the top), but following the ball's height
+   smoothly. With "ease" CSS eased each gap between keys on its own, so the shadow stopped dead at 40% while
+   the ball kept moving (the jerk Paul saw). Now the keys are the ball's ease, sampled every 5%, played linear. */
+@keyframes shadow{0%{transform:scaleX(1.7);opacity:1}5%{transform:scaleX(1.667);opacity:.991}10%{transform:scaleX(1.608);opacity:.975}15%{transform:scaleX(1.526);opacity:.954}20%{transform:scaleX(1.429);opacity:.929}25%{transform:scaleX(1.323);opacity:.901}30%{transform:scaleX(1.215);opacity:.87}35%{transform:scaleX(1.106);opacity:.836}40%{transform:scaleX(1);opacity:.8}45%{transform:scaleX(.879);opacity:.734}50%{transform:scaleX(.747);opacity:.638}55%{transform:scaleX(.624);opacity:.54}60%{transform:scaleX(.517);opacity:.454}65%{transform:scaleX(.429);opacity:.382}70%{transform:scaleX(.359);opacity:.324}75%{transform:scaleX(.304);opacity:.281}80%{transform:scaleX(.263);opacity:.248}85%{transform:scaleX(.234);opacity:.226}90%{transform:scaleX(.214);opacity:.211}95%{transform:scaleX(.203);opacity:.203}100%{transform:scaleX(.2);opacity:.2}}
 
 /* Off: same timing, no scale; the unsquashed ball touches the same floor at top 51.67% */
 .stage[data-squash="off"] .ball{animation-name:bounce-flat}
