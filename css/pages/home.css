@@ -29,10 +29,53 @@ html[data-present] body{grid-template-rows:minmax(0,1fr)}
 .shadow{width:20cqw;height:3.75cqw;border-radius:50%;position:absolute;top:80.208cqh;left:40%;z-index:-1;transform-origin:bottom center;
   background:rgba(153,153,255,.38); /* original hsl(0,0%,10%) is invisible on the dark navy page */
   filter:blur(.75cqw);animation:shadow .5s alternate infinite linear}
-/* Shadow: Paul's values (1.7 at contact, 1 and .8 at 40%, .2 at the top), but following the ball's height
-   smoothly. With "ease" CSS eased each gap between keys on its own, so the shadow stopped dead at 40% while
-   the ball kept moving (the jerk Paul saw). Now the keys are the ball's ease, sampled every 5%, played linear. */
-@keyframes shadow{0%{transform:scaleX(1.7);opacity:1}5%{transform:scaleX(1.667);opacity:.991}10%{transform:scaleX(1.608);opacity:.975}15%{transform:scaleX(1.526);opacity:.954}20%{transform:scaleX(1.429);opacity:.929}25%{transform:scaleX(1.323);opacity:.901}30%{transform:scaleX(1.215);opacity:.87}35%{transform:scaleX(1.106);opacity:.836}40%{transform:scaleX(1);opacity:.8}45%{transform:scaleX(.879);opacity:.734}50%{transform:scaleX(.747);opacity:.638}55%{transform:scaleX(.624);opacity:.54}60%{transform:scaleX(.517);opacity:.454}65%{transform:scaleX(.429);opacity:.382}70%{transform:scaleX(.359);opacity:.324}75%{transform:scaleX(.304);opacity:.281}80%{transform:scaleX(.263);opacity:.248}85%{transform:scaleX(.234);opacity:.226}90%{transform:scaleX(.214);opacity:.211}95%{transform:scaleX(.203);opacity:.203}100%{transform:scaleX(.2);opacity:.2}}
+/* Shadow: as wide as the ball on the floor (its squash, at any --amount), then narrowing smoothly as the ball
+   rises, on Paul's curve, to .2 at the top; it is never wider than the ball (Paul, 10 December). The keys are
+   the ball's own width and height sampled every 2.5% and played linear, so it never stops while the ball moves
+   (CSS "ease" eases each gap between keys on its own). Off: the ball stays round, so the shadow uses amount 0. */
+@keyframes shadow{
+  0%{transform:scaleX(calc(1 + 0.7 * var(--amount,1)));opacity:1}
+  2.5%{transform:scaleX(calc(0.9929 + 0.5774 * var(--amount,1)));opacity:0.996}
+  5%{transform:scaleX(calc(0.9823 + 0.459 * var(--amount,1)));opacity:0.991}
+  7.5%{transform:scaleX(calc(0.9683 + 0.4081 * var(--amount,1)));opacity:0.983}
+  10%{transform:scaleX(calc(0.9508 + 0.3898 * var(--amount,1)));opacity:0.975}
+  12.5%{transform:scaleX(calc(0.9302 + 0.3164 * var(--amount,1)));opacity:0.965}
+  15%{transform:scaleX(calc(0.907 + 0.1829 * var(--amount,1)));opacity:0.954}
+  17.5%{transform:scaleX(calc(0.8818 + 0.0713 * var(--amount,1)));opacity:0.942}
+  20%{transform:scaleX(calc(0.8552 + 0.0007 * var(--amount,1)));opacity:0.929}
+  22.5%{transform:scaleX(calc(0.8276 + -0.0411 * var(--amount,1)));opacity:0.916}
+  25%{transform:scaleX(calc(0.7992 + -0.0638 * var(--amount,1)));opacity:0.901}
+  27.5%{transform:scaleX(calc(0.7704 + -0.0735 * var(--amount,1)));opacity:0.886}
+  30%{transform:scaleX(calc(0.7413 + -0.0741 * var(--amount,1)));opacity:0.87}
+  32.5%{transform:scaleX(calc(0.7122 + -0.0421 * var(--amount,1)));opacity:0.853}
+  35%{transform:scaleX(calc(0.6833 + -0.0135 * var(--amount,1)));opacity:0.836}
+  37.5%{transform:scaleX(calc(0.6547 + -0.0026 * var(--amount,1)));opacity:0.818}
+  40%{transform:scaleX(calc(0.6267 + 0 * var(--amount,1)));opacity:0.8}
+  42.5%{transform:scaleX(calc(0.5962 + 0 * var(--amount,1)));opacity:0.773}
+  45%{transform:scaleX(calc(0.5622 + 0 * var(--amount,1)));opacity:0.734}
+  47.5%{transform:scaleX(calc(0.5269 + 0 * var(--amount,1)));opacity:0.687}
+  50%{transform:scaleX(calc(0.4919 + 0 * var(--amount,1)));opacity:0.638}
+  52.5%{transform:scaleX(calc(0.4581 + 0 * var(--amount,1)));opacity:0.588}
+  55%{transform:scaleX(calc(0.4261 + 0 * var(--amount,1)));opacity:0.54}
+  57.5%{transform:scaleX(calc(0.3965 + 0 * var(--amount,1)));opacity:0.495}
+  60%{transform:scaleX(calc(0.3693 + 0 * var(--amount,1)));opacity:0.454}
+  62.5%{transform:scaleX(calc(0.3445 + 0 * var(--amount,1)));opacity:0.416}
+  65%{transform:scaleX(calc(0.3223 + 0 * var(--amount,1)));opacity:0.382}
+  67.5%{transform:scaleX(calc(0.3024 + 0 * var(--amount,1)));opacity:0.351}
+  70%{transform:scaleX(calc(0.2847 + 0 * var(--amount,1)));opacity:0.324}
+  72.5%{transform:scaleX(calc(0.2692 + 0 * var(--amount,1)));opacity:0.301}
+  75%{transform:scaleX(calc(0.2556 + 0 * var(--amount,1)));opacity:0.281}
+  77.5%{transform:scaleX(calc(0.2438 + 0 * var(--amount,1)));opacity:0.263}
+  80%{transform:scaleX(calc(0.2337 + 0 * var(--amount,1)));opacity:0.248}
+  82.5%{transform:scaleX(calc(0.2252 + 0 * var(--amount,1)));opacity:0.236}
+  85%{transform:scaleX(calc(0.2181 + 0 * var(--amount,1)));opacity:0.226}
+  87.5%{transform:scaleX(calc(0.2123 + 0 * var(--amount,1)));opacity:0.217}
+  90%{transform:scaleX(calc(0.2077 + 0 * var(--amount,1)));opacity:0.211}
+  92.5%{transform:scaleX(calc(0.2042 + 0 * var(--amount,1)));opacity:0.206}
+  95%{transform:scaleX(calc(0.2019 + 0 * var(--amount,1)));opacity:0.203}
+  97.5%{transform:scaleX(calc(0.2005 + 0 * var(--amount,1)));opacity:0.201}
+  100%{transform:scaleX(calc(0.2 + 0 * var(--amount,1)));opacity:0.2}}
+.stage[data-squash="off"] .shadow{--amount:0}
 /* Squash and stretch OFF: same timing, no scale. The squashed ball's lowest edge sits at
    about 85% of the height (408px), so an unsquashed 160px ball touches that same floor at top 51.67%. */
 .stage[data-squash="off"] .ball{animation-name:bounce-flat}
