@@ -1,7 +1,7 @@
 # Principles of Animation site
 
 Read `docs/Animation_Handover.md` in full before any work. It holds every decision for this site.
-**Tiers 1 and 2 (3D) are complete; Tier 3 (Spot it, Playground) is next. Read section 17, then start at 17.6** (the next job, decisions Paul has settled, and testing lessons). Paul's decisions in section 17 override earlier sections.
+**Tiers 1 and 2 (3D) are complete. Tier 3 (Spot it, Playground) is cancelled. Next: a new dragon design and more options per section, both still to be discussed with Paul. Read section 17, then start at 17.6** (the next job, decisions Paul has settled, and testing lessons). Paul's decisions in section 17 override earlier sections.
 
 - Match the approved pages in `docs/reference/`. Don't redesign them.
 - Follow the build order in section 14. **Commit and push after every change** (Paul's standing instruction; how in section 17.5). After a push, tell Paul to press Ctrl+Shift+R: GitHub Pages caches scripts for 10 minutes.

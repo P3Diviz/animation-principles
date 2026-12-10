@@ -1,4 +1,4 @@
-// Cubic Bézier helpers, shared by the Graph Editor and the Playground.
+// Cubic Bézier helpers, used by the Graph Editor.
 // A CSS / After Effects ease is a curve from (0,0) to (1,1) with two handles:
 // P = [x1, y1, x2, y2], the same numbers as cubic-bezier(x1, y1, x2, y2).
 
